@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Gestão de Reservas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Cores de status específicas para esta página */
+        .status-pending { background-color: #FFF4DE; color: #B45309; }
+        .status-canceled { background-color: #FDE8E8; color: #C81E1E; }
+        
+        /* Abas de filtro */
+        .filter-tabs { display: flex; gap: 10px; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn { padding: 0.6rem 1.2rem; border: 1px solid #e5e7eb; background: var(--white); border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--text-light); transition: 0.3s; white-space: nowrap; }
+        .tab-btn.active { background-color: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+        .tab-btn:hover:not(.active) { background-color: #f3f4f6; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                        <i class="fas fa-compass mr-2"></i>Desbrava <span style="font-size: 0.8rem; color: #666; font-weight: 400;">| Anfitrião</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="reservas.html" class="active">Reservas</a></li>
+                <li><a href="experiencias.html">Experiências</a></li>
+                <li><a href="financeiro.html">Financeiro</a></li>
+            </ul>
+            
+            <div class="user-menu" onclick="toggleUserMenu()">
+                <span class="user-name">Anfitrião</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: #666;"></i>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <a href="viajante.html"><i class="fa-solid fa-suitcase"></i> Modo Viajante</a>
+                    <hr>
+                    <a href="index.html" onclick="realizarLogout()" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 3rem; padding-bottom: 4rem;">
+        
+        <header style="margin-bottom: 2rem;">
+            <h1 style="font-size: 2rem; color: #333; margin-bottom: 0.5rem;">Gestão de Reservas</h1>
+            <p style="color: #666;">Acompanhe e gerencie as solicitações dos seus visitantes.</p>
+        </header>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterStatus('todos', this)">Todas</button>
+            <button class="tab-btn" onclick="filterStatus('pendente', this)">Pendentes (2)</button>
+            <button class="tab-btn" onclick="filterStatus('confirmada', this)">Confirmadas</button>
+            <button class="tab-btn" onclick="filterStatus('concluida', this)">Concluídas</button>
+            <button class="tab-btn" onclick="filterStatus('cancelada', this)">Canceladas</button>
+        </div>
+
+        <div id="reservations-list">
+
+            <div class="reservation-card" data-status="pendente">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" class="res-img" alt="Mariana">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Mariana Souza</h3>
+                        <span class="res-status status-pending">Pendente</span>
+                    </div>
+                    <div class="res-date">
+                        <strong style="color: var(--primary-color);">Dia de Fazenda Completo</strong>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar"></i> 20 Dez, 2025 • 2 Pessoas
+                    </div>
+                    <p style="font-size: 0.9rem; color: #666;">"Olá! Gostaria de saber se tem opção vegana no almoço."</p>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-register" onclick="actionReserva(this, 'aprovar')">Aceitar</button>
+                    <button class="btn-outline-small" style="color: #ef4444; border-color: #ef4444;" onclick="actionReserva(this, 'recusar')">Recusar</button>
+                </div>
+            </div>
+
+            <div class="reservation-card" data-status="pendente">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80" class="res-img" alt="Carlos">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Carlos Mendes</h3>
+                        <span class="res-status status-pending">Pendente</span>
+                    </div>
+                    <div class="res-date">
+                        <strong style="color: var(--primary-color);">Cavalgada ao Pôr do Sol</strong>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar"></i> 22 Dez, 2025 • 4 Pessoas
+                    </div>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-register" onclick="actionReserva(this, 'aprovar')">Aceitar</button>
+                    <button class="btn-outline-small" style="color: #ef4444; border-color: #ef4444;" onclick="actionReserva(this, 'recusar')">Recusar</button>
+                </div>
+            </div>
+
+            <div class="reservation-card" data-status="confirmada">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" class="res-img" alt="Pedro">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Pedro Alcantara</h3>
+                        <span class="res-status status-confirmed">Confirmada</span>
+                    </div>
+                    <div class="res-date">
+                        <strong style="color: var(--primary-color);">Dia de Fazenda Completo</strong>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar"></i> 15 Dez, 2025 • 3 Pessoas
+                    </div>
+                    <p style="font-size: 0.9rem; color: #666;">Total: R$ 360,00 (Pago)</p>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-outline-small"><i class="fa-brands fa-whatsapp"></i> Contatar</button>
+                    <button class="btn-outline-small" style="color: #ef4444;" onclick="actionReserva(this, 'cancelar')">Cancelar</button>
+                </div>
+            </div>
+
+            <div class="reservation-card" data-status="concluida">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80" class="res-img" alt="Julia">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Julia Roberts</h3>
+                        <span class="res-status status-completed">Concluída</span>
+                    </div>
+                    <div class="res-date">
+                        <strong style="color: var(--primary-color);">Café Colonial</strong>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar-check"></i> 10 Out, 2025
+                    </div>
+                    <p style="font-size: 0.9rem; color: #F59E0B;"><i class="fa-solid fa-star"></i> 5.0 - "Foi incrível!"</p>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-outline-small">Ver Avaliação</button>
+                </div>
+            </div>
+
+            <div class="reservation-card" data-status="cancelada" style="display: none;">
+                <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=150&q=80" class="res-img" alt="Marcos" style="filter: grayscale(100%);">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Marcos Paulo</h3>
+                        <span class="res-status status-canceled">Cancelada</span>
+                    </div>
+                    <div class="res-date">
+                        <strong style="color: #666;">Trilha Ecológica</strong>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar-xmark"></i> 01 Set, 2025
+                    </div>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-outline-small" disabled>Sem ações</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        
+        function filterStatus(status, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('.reservation-card');
+            cards.forEach(card => {
+                if (status === 'todos' || card.getAttribute('data-status') === status) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function actionReserva(btn, action) {
+            const card = btn.closest('.reservation-card');
+            const statusSpan = card.querySelector('.res-status');
+            const actionsDiv = card.querySelector('.res-actions');
+
+            if (action === 'aprovar') {
+                if(confirm("Aceitar esta reserva?")) {
+                    statusSpan.className = 'res-status status-confirmed';
+                    statusSpan.innerText = 'Confirmada';
+                    card.setAttribute('data-status', 'confirmada');
+                    
+                    actionsDiv.innerHTML = `
+                        <button class="btn-outline-small"><i class="fa-brands fa-whatsapp"></i> Contatar</button>
+                        <button class="btn-outline-small" style="color: #ef4444;" onclick="actionReserva(this, 'cancelar')">Cancelar</button>
+                    `;
+                }
+            } else if (action === 'recusar' || action === 'cancelar') {
+                if(confirm("Tem certeza?")) {
+                    statusSpan.className = 'res-status status-canceled';
+                    statusSpan.innerText = 'Cancelada';
+                    card.setAttribute('data-status', 'cancelada');
+                    card.querySelector('.res-img').style.filter = "grayscale(100%)";
+                    actionsDiv.innerHTML = `<button class="btn-outline-small" disabled>Cancelada</button>`;
+                }
+            }
+        }
+        
+        function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-menu')) {
+                var d = document.getElementsByClassName("user-dropdown");
+                for (var i=0; i<d.length; i++) if (d[i].classList.contains('show')) d[i].classList.remove('show');
+            }
+        }
+    </script>
+</body>
+</html>

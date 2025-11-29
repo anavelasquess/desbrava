@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Contato e Sobre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+        .page-hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .page-hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; }
+
+        /* Layout do Contato */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        /* Caixa de Informações */
+        .contact-info-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        .contact-info-box h3 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 1.5rem; }
+        .info-item i { font-size: 1.2rem; margin-top: 4px; }
+        .info-item p { margin: 0; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+        
+        /* Redes Sociais */
+        .social-links { display: flex; gap: 15px; margin-top: 2rem; }
+        .social-links a { 
+            width: 40px; height: 40px; 
+            border-radius: 50%; 
+            background: rgba(255,255,255,0.2); 
+            display: flex; align-items: center; justify-content: center; 
+            transition: 0.3s; 
+        }
+        .social-links a:hover { background: white; color: var(--primary-color); }
+
+        /* Estilo do Texto "Sobre" */
+        .about-text {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper { grid-template-columns: 1fr; }
+            .page-hero { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Destinos</a></li>
+                <li><a href="historias.html">Histórias</a></li>
+                <li><a href="sejanfitriao.html">Seja Anfitrião</a></li>
+                <li><a href="contato.html" class="active">Contato</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="login.html" class="btn-login">Entrar</a>
+                <a href="cadastro.html" class="btn-register">Cadastrar</a>
+            </div>
+
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="container">
+            <h1>Sobre Nós & Contato</h1>
+            <p>Conectando histórias, pessoas e a natureza através do turismo rural.</p>
+        </div>
+    </header>
+
+    <section class="container" style="margin-bottom: 5rem;">
+        <div class="section-header" style="justify-content: center; text-align: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 2rem; color: #333;">Nossa Missão</h2>
+        </div>
+        
+        <p class="about-text">
+            
+
+
+
+            O Desbrava nasceu do desejo de aproximar o viajante urbano da riqueza cultural e natural do campo. Acreditamos que o turismo rural não é apenas uma viagem, mas uma forma de preservar tradições, apoiar a economia local e reconectar as pessoas com suas raízes.
+        </p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card" style="text-align: center;">
+                <i class="fa-solid fa-earth-americas"></i>
+                <h3>Sustentabilidade</h3>
+                <p>Promovemos um turismo que respeita o meio ambiente e as comunidades locais.</p>
+            </div>
+            <div class="benefit-card" style="text-align: center;">
+                <i class="fa-solid fa-handshake-simple"></i>
+                <h3>Conexão Real</h3>
+                <p>Facilitamos o encontro genuíno entre anfitriões rurais e viajantes.</p>
+            </div>
+            <div class="benefit-card" style="text-align: center;">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Valorização</h3>
+                <p>Damos visibilidade para a cultura, gastronomia e histórias do campo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 5rem;">
+        <div class="section-header" style="justify-content: center; text-align: center;">
+            <h2 style="font-size: 2rem; color: #333;">Fale Conosco</h2>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <h3>Canais de Atendimento</h3>
+                
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <strong>E-mail</strong>
+                        <p>suporte@desbrava.com.br</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <div>
+                        <strong>WhatsApp</strong>
+                        <p>(49) 99999-9999</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <strong>Escritório</strong>
+                        <p>Av. Barão do Rio Branco, 123<br>Caçador - SC</p>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <form class="host-form" onsubmit="enviarContato(event)" style="box-shadow: none; padding: 0; margin: 0;">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Seu Nome</label>
+                        <input type="text" placeholder="Digite seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail</label>
+                        <input type="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Assunto</label>
+                    <select style="width: 100%; padding: 0.8rem 1rem; border: 1px solid #e0e0e0; border-radius: 8px;">
+                        <option>Dúvida sobre reserva</option>
+                        <option>Problema técnico</option>
+                        <option>Quero ser parceiro</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mensagem</label>
+                    <textarea rows="5" placeholder="Como podemos te ajudar?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-location-dot"></i> Desbrava</h4>
+                <p>Conectando você às melhores experiências rurais do Brasil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <p>contato@desbrava.com.br</p>
+                <p>(11) 9999-9999</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simulação de envio de formulário
+        function enviarContato(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "Enviando...";
+            btn.style.opacity = "0.7";
+            
+            setTimeout(() => {
+                alert("Mensagem enviada com sucesso! Nossa equipe entrará em contato em breve.");
+                e.target.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

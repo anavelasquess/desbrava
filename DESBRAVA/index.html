@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Experiências Rurais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Destinos</a></li>
+                <li><a href="historias.html">Histórias</a></li>
+                <li><a href="sejanfitriao.html">Seja Anfitrião</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn-login">Entrar</a>
+                <a href="cadastro.html" class="btn-register">Cadastrar</a>
+            </div>
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Desbrave O Mundo <br>De Um Jeito Único</h1>
+            <p>Conecte-se com a natureza através de experiências autênticas no meio rural catarinense</p>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Onde você quer ir?">
+                <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="categories container">
+        <h2>Explore por Categoria</h2>
+        <div class="category-grid">
+            <div class="cat-card">
+                <i class="fa-solid fa-leaf"></i>
+                <h3>Agropecuária</h3>
+                <span>45 experiências</span>
+            </div>
+            <div class="cat-card">
+                <i class="fa-regular fa-heart"></i>
+                <h3>Gastronomia</h3>
+                <span>32 experiências</span>
+            </div>
+            <div class="cat-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Ecoturismo</h3>
+                <span>28 experiências</span>
+            </div>
+            <div class="cat-card">
+                <i class="fa-solid fa-medal"></i>
+                <h3>Aventura</h3>
+                <span>19 experiências</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured container">
+        <div class="section-header">
+            <h2>Experiências em Destaque</h2>
+            <button class="btn-outline" onclick="window.location.href='explorar.html'">Ver Todas</button>
+        </div>
+
+        <div class="cards-grid" id="cardsContainer">
+            <div class="card" data-category="agropecuaria">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80" alt="Ordenha">
+                    <span class="badge">Agropecuária</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Experiência de Ordenha</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (47)</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Água Doce, SC</p>
+                    <div class="card-footer">
+                        <p class="price">R$ 50 <span>/ pessoa</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="ecoturismo">
+                <div class="card-image">
+                    <img src="img/colhauva.jpg" alt="Colheita da Uva">
+                    <span class="badge">Ecoturismo</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Colha e Pague</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (32)</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Chapecó, SC</p>
+                    <div class="card-footer">
+                        <p class="price">R$ 85 <span>/ pessoa</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="gastronomia">
+                <div class="card-image">
+                    <img src="img/comidarural.jpg" alt="Culinária">
+                    <span class="badge">Gastronomia</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Culinária Tradicional Balseiro</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (28)</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Itá, SC</p>
+                    <div class="card-footer">
+                        <p class="price">R$ 95 <span>/ pessoa</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="aventura">
+                <div class="card-image">
+                    <img src="img/cavalo.jpg" alt="Cavalgada">
+                    <span class="badge">Aventura</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Cavalgada ao Pôr do Sol</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.7 (56)</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Praia Grande, SC</p>
+                    <div class="card-footer">
+                        <p class="price">R$ 150 <span>/ pessoa</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Tem uma propriedade rural?</h2>
+            <p>Compartilhe suas experiências com viajantes de todo o Brasil e gere renda extra</p>
+            <a href="sejanfitriao.html" class="btn-white" style="display: inline-block;">Seja um Anfitrião</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-location-dot"></i> Desbrava</h4>
+                <p>Conectando você às melhores experiências rurais do Brasil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <p>contato@desbrava.com.br</p>
+                <p>(11) 9999-9999</p>
+            </div>
+        </div>
+    </footer>
+       <!-- MODAL AGENDAR -->
+    <div id="modal-agendar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agendar Experiência</h3>
+                <button class="close-modal" onclick="closeModal('modal-agendar')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img id="booking-img" src="" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h3 id="booking-title" style="margin-bottom: 5px;">Título da Experiência</h3>
+                    <p id="booking-location" style="font-size: 0.9rem; color: #666;">Localização</p>
+                </div>
+<a id="booking-map-btn" 
+   href="#" 
+   target="_blank" 
+   class="btn-register" 
+   style="width: 100%; margin: 10px 0;">
+   Ver no Mapa
+</a>
+
+                <div class="booking-inputs">
+                    <div class="booking-field">
+                        <label>Data</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="booking-field">
+                        <label>Horário</label>
+                        <input type="time" id="booking-time" required>
+                    </div>
+                </div>
+
+                <div class="booking-field" style="margin-bottom: 1.5rem;">
+                    <label>Pessoas</label>
+                    <input type="number" id="booking-guests" value="2" min="1" onchange="updateTotal()">
+                </div>
+
+                <div class="booking-summary">
+                    <p>Preço por pessoa: <span id="booking-price-display">R$ 0</span></p>
+                    <p style="border-top: 1px solid #eee; padding-top: 5px; margin-top: 5px;">
+                        Total Estimado: <strong id="booking-total">R$ 0,00</strong>
+                    </p>
+                </div>
+
+                <!-- BOTÃO DE MAPA (AGORA FUNCIONA) -->
+                <a id="booking-map-btn" 
+                    href="#" 
+                    target="_blank" 
+                    class="btn-outline-small"
+                    style="display:none; width:100%; text-align:center; margin-bottom:1rem; border-color:#009688; color:#009688;">
+                    <i class="fa-solid fa-map-location-dot" style="margin-right:6px;"></i>
+                    Ver no Mapa
+                </a>
+
+                <input type="hidden" id="booking-price-value">
+
+                <button class="btn-register" style="width: 100%;" onclick="confirmBooking()">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-agendar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agendar Experiência</h3>
+                <button class="close-modal" onclick="closeModal('modal-agendar')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img id="booking-img" src="" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h3 id="booking-title" style="margin-bottom: 5px;">Título</h3>
+                    <p id="booking-location" style="font-size: 0.9rem; color: #666;">Localização</p>
+                </div>
+
+                <div class="booking-inputs">
+                    <div class="booking-field">
+                        <label>Data</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="booking-field">
+                        <label>Horário</label>
+                        <input type="time" id="booking-time" required>
+                    </div>
+                </div>
+
+                <div class="booking-field" style="margin-bottom: 1.5rem;">
+                    <label>Pessoas</label>
+                    <input type="number" id="booking-guests" value="2" min="1" onchange="updateTotal()">
+                </div>
+
+                <div class="booking-summary">
+                    <p>Preço por pessoa: <span id="booking-price-display">R$ 0</span></p>
+                    <p style="border-top: 1px solid #eee; padding-top: 5px; margin-top: 5px;">
+                        Total Estimado: <strong id="booking-total">R$ 0,00</strong>
+                    </p>
+                </div>
+
+                <input type="hidden" id="booking-price-value">
+                <button class="btn-register" style="width: 100%;" onclick="confirmBooking()">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

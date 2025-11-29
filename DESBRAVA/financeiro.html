@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Financeiro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* --- Estilos Específicos do Financeiro --- */
+        
+        /* Aviso de Taxa */
+        .fee-notice {
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            color: #0F766E;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+        .fee-notice i { font-size: 1.2rem; }
+
+        /* Cards de Saldo */
+        .finance-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .balance-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+        .balance-card.highlight {
+            background: linear-gradient(135deg, #009688 0%, #00796B 100%);
+            color: white;
+            border: none;
+        }
+        .balance-card h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; margin-bottom: 10px; }
+        .balance-card .amount { font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; }
+        .balance-card .sub-info { font-size: 0.85rem; opacity: 0.8; display: flex; align-items: center; gap: 5px; }
+
+        /* Botão de Saque */
+        .btn-withdraw {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn-withdraw:hover { background: rgba(255, 255, 255, 0.3); }
+
+        /* --- GRÁFICO CSS --- */
+        .chart-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #eee;
+            margin-bottom: 3rem;
+        }
+        .chart-bars {
+            display: flex;
+            justify-content: space-between;
+            height: 200px; /* Altura fixa do gráfico */
+            gap: 10px;
+            padding-top: 20px;
+        }
+        .bar-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            height: 100%; 
+            justify-content: flex-end; 
+        }
+        .bar {
+            width: 100%;
+            max-width: 40px;
+            background-color: #E5E7EB;
+            border-radius: 6px 6px 0 0;
+            transition: height 1s ease;
+            position: relative;
+        }
+        .bar:hover { background-color: var(--primary-color); }
+        .bar.current { background-color: var(--primary-color); }
+        .month-label { font-size: 0.8rem; color: #666; font-weight: 600; }
+        
+        .bar-tooltip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            opacity: 0;
+            transition: 0.2s;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .bar:hover .bar-tooltip { opacity: 1; top: -35px; }
+
+        .transactions-wrapper {
+            background: var(--white);
+            border-radius: 16px;
+            border: 1px solid #eee;
+            overflow: hidden;
+        }
+        .table-header-tools {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 1rem 1.5rem; background: #f9fafb; color: #666; font-size: 0.85rem; text-transform: uppercase; font-weight: 600; }
+        td { padding: 1rem 1.5rem; border-bottom: 1px solid #eee; color: #333; font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background-color: #fdfdfd; }
+        
+        /* Badges da Tabela */
+        .status-pill { padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .pill-success { background: #DEF7EC; color: #03543F; }
+        .pill-pending { background: #FFF4DE; color: #92400E; }
+        .pill-processing { background: #E1EFFE; color: #1E429F; }
+
+        /* Dados Bancários */
+        .bank-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #F8FAFC;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px dashed #cbd5e1;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .table-responsive { overflow-x: auto; }
+            .chart-bars { gap: 5px; }
+            .bar-wrapper { min-width: 30px; }
+            .month-label { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                        <i class="fas fa-compass mr-2"></i>Desbrava
+ <span style="font-size: 0.8rem; color: #666; font-weight: 400;">| Anfitrião</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="experiencias.html">Experiências</a></li>
+                <li><a href="financeiro.html" class="active">Financeiro</a></li>
+            </ul>
+            
+            <div class="user-menu" onclick="toggleUserMenu()">
+                <span class="user-name">Anfitrião</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: #666;"></i>
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <a href="viajante.html"><i class="fa-solid fa-suitcase"></i> Modo Viajante</a>
+                    <hr>
+                    <a href="index.html" onclick="realizarLogout()" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-icon"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 3rem; padding-bottom: 4rem;">
+        
+        <header style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 style="font-size: 2rem; color: #333; margin-bottom: 0.5rem;">Financeiro</h1>
+                <p style="color: #666;">Gerencie seus ganhos e saques.</p>
+            </div>
+            <button class="btn-outline" style="display: flex; gap: 8px; align-items: center;" onclick="window.print()">
+                <i class="fa-solid fa-download"></i> Relatório
+            </button>
+        </header>
+
+        <div class="fee-notice">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <span><strong>Política de Recebimento:</strong> A Desbrava retém uma taxa de serviço de <strong>10%</strong> sobre o valor total de cada reserva confirmada para manutenção da plataforma. Os valores exibidos abaixo já são líquidos.</span>
+        </div>
+
+        <section class="finance-summary">
+            <div class="balance-card highlight">
+                <h3>Saldo Disponível</h3>
+                <div class="amount">R$ 1.250,00</div>
+                <div class="sub-info">
+                    <i class="fa-solid fa-check-circle"></i> Liberado para saque
+                </div>
+                <button class="btn-withdraw" onclick="openModal('modal-saque')">Solicitar Saque</button>
+            </div>
+
+            <div class="balance-card">
+                <h3>A Receber (Futuro)</h3>
+                <div class="amount" style="color: #333;">R$ 480,00</div>
+                <div class="sub-info" style="color: #B45309;">
+                    <i class="fa-solid fa-clock"></i> Pendente de conclusão
+                </div>
+                <div style="margin-top: 15px; padding-top: 10px; border-top: 1px solid #f0f0f0;">
+                    <small style="color: #666;">Próximo liberação: 25/11</small>
+                </div>
+            </div>
+
+            <div class="balance-card">
+                <h3>Conta de Recebimento</h3>
+                <div class="bank-card">
+                    <div>
+                        <strong style="display: block; color: #333;">Nubank (260)</strong>
+                        <span style="font-size: 0.9rem; color: #666;">Ag: 0001 • CC: ***45-9</span>
+                    </div>
+                    <i class="fa-solid fa-building-columns" style="font-size: 1.5rem; color: #ccc;"></i>
+                </div>
+                <button class="btn-outline-small" style="width: 100%; margin-top: 15px;" onclick="alert('Funcionalidade de editar conta')">Alterar Conta</button>
+            </div>
+        </section>
+
+        <section class="chart-container">
+            <h3 style="margin-bottom: 1rem; color: #333;">Rendimentos dos últimos 6 meses</h3>
+            <div class="chart-bars">
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 40%;"><span class="bar-tooltip">R$ 800</span></div>
+                    <span class="month-label">Jun</span>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 65%;"><span class="bar-tooltip">R$ 1.300</span></div>
+                    <span class="month-label">Jul</span>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 50%;"><span class="bar-tooltip">R$ 1.000</span></div>
+                    <span class="month-label">Ago</span>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 80%;"><span class="bar-tooltip">R$ 1.600</span></div>
+                    <span class="month-label">Set</span>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar" style="height: 60%;"><span class="bar-tooltip">R$ 1.200</span></div>
+                    <span class="month-label">Out</span>
+                </div>
+                <div class="bar-wrapper">
+                    <div class="bar current" style="height: 75%;"><span class="bar-tooltip">R$ 1.500</span></div>
+                    <span class="month-label">Nov</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="transactions-wrapper">
+            <div class="table-header-tools">
+                <h3 style="margin: 0;">Histórico de Transações</h3>
+                <select style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                    <option>Últimos 30 dias</option>
+                    <option>Este ano</option>
+                    <option>Tudo</option>
+                </select>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            <th style="text-align: right;">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>22/11/2025</td>
+                            <td>Reserva #9928 - Café Colonial</td>
+                            <td>Entrada</td>
+                            <td><span class="status-pill pill-pending">Pendente</span></td>
+                            <td style="text-align: right; font-weight: 600; color: #333;">+ R$ 171,00</td>
+                        </tr>
+                        <tr>
+                            <td>22/11/2025</td>
+                            <td>Taxa Desbrava (10%) - Res. #9928</td>
+                            <td>Taxa</td>
+                            <td><span class="status-pill pill-success">Retido</span></td>
+                            <td style="text-align: right; font-weight: 600; color: #ef4444;">- R$ 19,00</td>
+                        </tr>
+                        <tr>
+                            <td>20/11/2025</td>
+                            <td>Reserva #9925 - Trilha Ecológica</td>
+                            <td>Entrada</td>
+                            <td><span class="status-pill pill-success">Disponível</span></td>
+                            <td style="text-align: right; font-weight: 600; color: #333;">+ R$ 76,50</td>
+                        </tr>
+                        <tr>
+                            <td>15/11/2025</td>
+                            <td>Saque para Nubank</td>
+                            <td>Saque</td>
+                            <td><span class="status-pill pill-processing">Processando</span></td>
+                            <td style="text-align: right; font-weight: 600; color: #666;">- R$ 500,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="modal-saque" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Solicitar Saque</h3>
+                <button class="close-modal" onclick="closeModal('modal-saque')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #bbf7d0;">
+                    <p style="color: #166534; font-size: 0.9rem;">Disponível para saque: <strong>R$ 1.250,00</strong></p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Valor do Saque (R$)</label>
+                    <input type="number" id="valor-saque" placeholder="0,00">
+                </div>
+                
+                <div class="form-group">
+                    <label>Conta de Destino</label>
+                    <select style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                        <option>Nubank (***45-9)</option>
+                        <option>Adicionar nova conta...</option>
+                    </select>
+                </div>
+
+                <button class="btn-register" style="width: 100%; margin-top: 10px;" onclick="confirmarSaque()">Confirmar Saque</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function confirmarSaque() {
+            const valor = document.getElementById('valor-saque').value;
+            if(!valor || valor <= 0) {
+                alert("Por favor, digite um valor válido.");
+                return;
+            }
+            if(valor > 1250) {
+                alert("Saldo insuficiente.");
+                return;
+            }
+            alert(`Saque de R$ ${valor} solicitado com sucesso! O valor cairá na sua conta em até 2 dias úteis.`);
+            closeModal('modal-saque');
+        }
+
+        function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-menu')) {
+                var d = document.getElementsByClassName("user-dropdown");
+                for (var i=0; i<d.length; i++) if (d[i].classList.contains('show')) d[i].classList.remove('show');
+            }
+            if (event.target.classList.contains('modal-overlay')) event.target.style.display = "none";
+        }
+    </script>
+</body>
+</html>

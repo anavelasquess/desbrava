@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Seja um Anfitrião</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Destinos</a></li>
+                <li><a href="historias.html">Histórias</a></li>
+                <li><a href="sejanfitriao.html" class="active">Seja Anfitrião</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="login.html" class="btn-login">Entrar</a>
+                <a href="cadastro.html" class="btn-register">Cadastrar</a>
+            </div>
+
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="host-hero">
+        <div class="container host-hero-content">
+            <h1>Transforme Sua Propriedade em Uma <br><span class="highlight-text">Experiência Inesquecível</span></h1>
+            <p>Compartilhe a vida no campo, gere renda extra e conecte-se com pessoas que <br>valorizam a natureza e as tradições rurais</p>
+            <button class="btn-primary" onclick="scrollToForm()">Começar Agora</button>
+        </div>
+    </header>
+
+    <section class="host-benefits container">
+        <h2>Por Que Ser um Anfitrião?</h2>
+        <p class="subtitle">Descubra os benefícios de fazer parte da maior comunidade de experiências rurais do Brasil</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h3>Renda Extra</h3>
+                <p>Transforme sua propriedade em fonte de renda compartilhando experiências únicas</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-users-viewfinder"></i>
+                <h3>Conexões Reais</h3>
+                <p>Conheça pessoas de todo Brasil interessadas na cultura rural</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-shield-alt"></i>
+                <h3>Proteção Total</h3>
+                <p>Verificação de visitantes e seguro para sua tranquilidade e segurança</p>
+            </div>
+            <div class="benefit-card">
+                <i class="fa-solid fa-heart"></i>
+                <h3>Valorize o Rural</h3>
+                <p>Ajude a preservar tradições e promover o turismo sustentável</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works container">
+        <h2>Como Funciona</h2>
+        <p class="subtitle">Em apenas 4 passos simples você estará pronto para receber visitantes</p>
+
+        <div class="steps-grid">
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <h3>Cadastre-se</h3>
+                <p>Preencha o formulário com os dados da sua propriedade</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <h3>Verificação</h3>
+                <p>Nossa equipe valida as informações e aprova seu cadastro</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <h3>Crie Experiências</h3>
+                <p>Cadastre as atividades que deseja oferecer aos visitantes</p>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <h3>Receba Visitantes</h3>
+                <p>Comece a compartilhar sua propriedade e gerar renda</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="host-form-section container" id="cadastroAnfitriao">
+        <h2>Cadastre-se Como Anfitrião</h2>
+        <p class="subtitle">Preencha o formulário abaixo e nossa equipe entrará em contato para iniciar o processo</p>
+
+        <form class="host-form">
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" placeholder="(00) 00000-0000">
+                </div>
+                <div class="form-group">
+                    <label for="propriedade">Nome da Propriedade *</label>
+                    <input type="text" id="propriedade" placeholder="Fazenda, sítio, rancho..." required>
+                </div>
+            </div>
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="cidade">Cidade *</label>
+                    <input type="text" id="cidade" placeholder="Sua cidade" required>
+                </div>
+                <div class="form-group">
+                    <label for="estado">Estado *</label>
+                    <input type="text" id="estado" placeholder="UF" maxlength="2" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="sobre">Conte-nos sobre sua propriedade</label>
+                <textarea id="sobre" rows="5" placeholder="Descreva brevemente sua propriedade e as experiências que gostaria de oferecer..."></textarea>
+            </div>
+
+            <div class="form-checkbox">
+                <input type="checkbox" id="aceite" required>
+                <label for="aceite">Ao se cadastrar, você concorda com nossos <a href="#">termos de uso</a> e <a href="#">política de privacidade</a>.</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Cadastro</button>
+        </form>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-location-dot"></i> Desbrava</h4>
+                <p>Conectando você às melhores experiências rurais do Brasil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <p>contato@desbrava.com.br</p>
+                <p>(11) 9999-9999</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function scrollToForm() {
+            document.getElementById('cadastroAnfitriao').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

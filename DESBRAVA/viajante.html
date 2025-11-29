@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Área do Viajante</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        @media (min-width: 1024px) {
+            .nav-links { gap: 1.2rem; }
+            .nav-links a { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" onclick="switchView('explorar')">Destinos</a></li>
+                <li><a href="#" class="nav-item" onclick="switchView('reservas')">Minhas Reservas</a></li>
+                <li><a href="#" class="nav-item" onclick="switchView('matches')">Meus Matches</a></li>
+                
+                <li><a href="historias.html">Histórias</a></li>
+                <li><a href="sejanfitriao.html">Seja Anfitrião</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+            
+            <div class="user-menu" onclick="toggleUserMenu()">
+                <span class="user-name">Olá, Marileia</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: #666;"></i>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="perfil.html"><i class="fa-regular fa-user"></i> Meu Perfil</a>
+                    <a href="perfil.html"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <a href="pagamentos.html"><i class="fa-regular fa-credit-card"></i> Pagamentos</a>
+                    <hr>
+                    <a href="index.html" onclick="realizarLogout()" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div id="view-explorar">
+        <header class="dashboard-header">
+            <div class="container">
+                <h1>Encontre seu <span class="highlight-text">Match Perfeito</span></h1>
+                <p>Selecione suas preferências e deixe nosso algoritmo sugerir as melhores experiências.</p>
+            </div>
+        </header>
+
+        <section class="filter-section container">
+            <div class="filter-wrapper">
+                <div class="filter-group">
+                    <h3>Qual a vibe de hoje?</h3>
+                    <div class="vibe-options">
+                        <button class="vibe-btn" onclick="filterCards('agropecuaria', this)">
+                            <i class="fa-solid fa-cow"></i> Rural
+                        </button>
+                        <button class="vibe-btn" onclick="filterCards('aventura', this)">
+                            <i class="fa-solid fa-person-hiking"></i> Aventura
+                        </button>
+                        <button class="vibe-btn" onclick="filterCards('gastronomia', this)">
+                            <i class="fa-solid fa-utensils"></i> Gastronomia
+                        </button>
+                        <button class="vibe-btn" onclick="filterCards('ecoturismo', this)">
+                            <i class="fa-solid fa-water"></i> Eco
+                        </button>
+                        <button class="vibe-btn active" onclick="filterCards('todos', this)">
+                            Todas
+                        </button>
+                    </div>
+                </div>
+                <div class="filter-divider"></div>
+                <div class="filter-action">
+                    <button class="btn-apply-filters">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Atualizar Matches
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section container">
+            <div class="section-header">
+                <h2>Recomendados para você</h2>
+                <div class="sort-dropdown">
+                    Ordenar por: <strong>Maior Compatibilidade</strong> <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="cardsContainer">
+                
+                <div class="card match-card" data-category="agropecuaria" data-mapsrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d450874.4537128547!2d-50.70498870974916!3d-28.010514936161144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e023aea98d6633%3A0x971a4d1ef8bf5993!2sBoqueir%C3%A3o%20Hotel%20Fazenda%20%26%20Resort%20de%20Campo!5e0!3m2!1spt-BR!2sbr!4v1763916245919!5m2!1spt-BR!2sbr">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80" alt="Ordenha">
+                        <span class="badge">Agropecuária</span>
+                        <div class="match-score high-match"><i class="fa-solid fa-heart"></i> 98% Match</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Dia de Fazenda Completo</h3>
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.9 (47)</div>
+                        </div>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Lages, SC</p>
+                        <div class="card-footer">
+                            <p class="price">R$ 120 <span>/ pessoa</span></p>
+                            <button class="btn-like"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card match-card" data-category="ecoturismo" data-mapsrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d891585.5120690756!2d-50.612499320817044!3d-29.201312500000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95220fa3ae87359b%3A0xdf6114eeb5b7950b!2sRecanto%20Verde%20dos%20Canyons!5e0!3m2!1spt-BR!2sbr!4v1763916323323!5m2!1spt-BR!2sbr">
+                    <div class="card-image">
+                        <img src="img/canion.jpg" alt="Trilha">
+                        <span class="badge">Ecoturismo</span>
+                        <div class="match-score high-match"><i class="fa-solid fa-heart"></i> 94% Match</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Trilha do Cânion Verde</h3>
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.8 (32)</div>
+                        </div>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Urubici, SC</p>
+                        <div class="card-footer">
+                            <p class="price">R$ 85 <span>/ pessoa</span></p>
+                            <button class="btn-like"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card match-card" data-category="gastronomia" data-mapsrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d56023.583005450644!2d-49.564904833685645!3d-28.645524690483175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95219a45c8a2f1a9%3A0xf38a2f79a3547670!2sDi%20Nonna%20Restaurante!5e0!3m2!1spt-BR!2sbr!4v1763916368609!5m2!1spt-BR!2sbr">
+                    <div class="card-image">
+                        <img src="img/cafe.jpg" alt="Culinária">
+                        <span class="badge">Gastronomia</span>
+                        <div class="match-score medium-match"><i class="fa-solid fa-heart"></i> 82% Match</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Café Colonial da Nonna</h3>
+                            <div class="rating"><i class="fa-solid fa-star"></i> 5.0 (28)</div>
+                        </div>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> Nova Veneza, SC</p>
+                        <div class="card-footer">
+                            <p class="price">R$ 95 <span>/ pessoa</span></p>
+                            <button class="btn-like"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card match-card" data-category="aventura" data-mapsrc="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3522.3113409063926!2d-49.597574128269216!3d-28.014958487110228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95204396eccb7953%3A0x652be14ecb27a72e!2sCavalgada%20em%20Urubici!5e0!3m2!1spt-BR!2sbr!4v1763916412630!5m2!1spt-BR!2sbr">
+                    <div class="card-image">
+                        <img src="img/cavalo.jpg" alt="Cavalgada">
+                        <span class="badge">Aventura</span>
+                        <div class="match-score medium-match"><i class="fa-solid fa-heart"></i> 75% Match</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Cavalgada nos Campos</h3>
+                            <div class="rating"><i class="fa-solid fa-star"></i> 4.7 (56)</div>
+                        </div>
+                        <p class="location"><i class="fa-solid fa-location-dot"></i> São Joaquim, SC</p>
+                        <div class="card-footer">
+                            <p class="price">R$ 150 <span>/ pessoa</span></p>
+                            <button class="btn-like"><i class="fa-regular fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-reservas" style="display: none;">
+        <header class="dashboard-header">
+            <div class="container">
+                <h1>Minhas <span class="highlight-text">Reservas</span></h1>
+                <p>Acompanhe suas próximas aventuras e histórico.</p>
+            </div>
+        </header>
+
+        <section class="container" style="padding-bottom: 4rem;">
+            
+            <h3 style="color: #333; margin-bottom: 1rem;">Próximas Aventuras</h3>
+            <div id="lista-reservas-container"></div>
+
+            <h2 style="margin-top: 3rem; margin-bottom: 1.5rem; color: #333; font-size: 1.5rem; border-top: 1px solid #eee; padding-top: 2rem;">Histórico</h2>
+            
+            <div class="reservation-card">
+                <img src="img/colhauva.jpg" alt="Colheita" class="res-img">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Colha e Pague de Uvas</h3>
+                        <span class="res-status status-completed">Concluída</span>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar-check"></i> 12 Dez, 2024 • 09:00
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Chapecó, SC</p>
+                    <p style="margin-top:5px; font-weight:bold; color:var(--primary-color)">R$ 170,00</p>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-outline-small" onclick="openModal('modal-avaliar')">Avaliar</button>
+                    <button class="btn-outline-small" onclick="openModal('modal-recibo')">Recibo</button>
+                </div>
+            </div>
+
+            <div class="reservation-card">
+                <img src="img/cafe.jpg" alt="Café" class="res-img">
+                <div class="res-info">
+                    <div class="res-header">
+                        <h3>Café Colonial da Nonna</h3>
+                        <span class="res-status status-completed">Concluída</span>
+                    </div>
+                    <div class="res-date">
+                        <i class="fa-regular fa-calendar-check"></i> 15 Out, 2024 • 16:00
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Nova Veneza, SC</p>
+                    <p style="margin-top:5px; font-weight:bold; color:var(--primary-color)">R$ 190,00</p>
+                </div>
+                <div class="res-actions">
+                    <button class="btn-outline-small" onclick="openModal('modal-avaliar')">Avaliar</button>
+                    <button class="btn-outline-small" onclick="openModal('modal-recibo')">Recibo</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <h3 style="margin-bottom: 1rem; color: #666;">Quer viver algo novo?</h3>
+                <button class="btn-apply-filters" style="margin: 0 auto;" onclick="window.location.href='explorar.html'">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar Novas Experiências
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <div id="view-matches" style="display: none;">
+        <header class="dashboard-header">
+            <div class="container">
+                <h1>Seus <span class="highlight-text">Matches</span></h1>
+                <p>Experiências que combinaram com você! Inicie uma conversa.</p>
+            </div>
+        </header>
+
+        <section class="container" style="padding-bottom: 4rem;">
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80" alt="Ordenha">
+                        <span class="badge" style="background-color: #E91E63;">Super Match</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Dia de Fazenda</h3>
+                            <div class="rating"><i class="fa-solid fa-heart" style="color: #E91E63;"></i> 100%</div>
+                        </div>
+                        <p class="location" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-user-check"></i> O anfitrião aceitou seu perfil!
+                        </p>
+                        <div class="card-footer">
+                            <button class="btn-register" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i class="fa-brands fa-whatsapp"></i> Conversar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-image">
+                        <img src="img/cafe.jpg" alt="Culinária">
+                        <span class="badge">Gastronomia</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h3>Café da Nonna</h3>
+                            <div class="rating"><i class="fa-solid fa-heart" style="color: #E91E63;"></i> 95%</div>
+                        </div>
+                        <p class="location" style="margin-bottom: 1rem;">
+                            <i class="fa-solid fa-clock"></i> Matched há 2 horas
+                        </p>
+                        <div class="card-footer">
+                            <button class="btn-register" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                <i class="fa-regular fa-comment-dots"></i> Enviar Mensagem
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-location-dot"></i> Desbrava</h4>
+                <p>Conectando você às melhores experiências rurais do Brasil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Suporte</h4>
+                <p>Central de Ajuda</p>
+                <p>Termos de Uso</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-agendar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agendar Experiência</h3>
+                <button class="close-modal" onclick="closeModal('modal-agendar')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <img id="booking-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">
+                    <h3 id="booking-title" style="margin-bottom: 5px;">Título</h3>
+                    <p id="booking-location" style="font-size: 0.9rem; color: #666;">Localização</p>
+                </div>
+                <div class="booking-inputs">
+                    <div class="booking-field">
+                        <label>Data</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="booking-field">
+                        <label>Horário</label>
+                        <input type="time" id="booking-time" required>
+                    </div>
+                </div>
+                <div class="booking-field" style="margin-bottom: 1.5rem;">
+                    <label>Pessoas</label>
+                    <input type="number" id="booking-guests" value="2" min="1" onchange="updateTotal()">
+                </div>
+                <div class="booking-summary">
+                    <p>Preço por pessoa: <span id="booking-price-display">R$ 0</span></p>
+                    <p style="border-top: 1px solid #eee; padding-top: 5px; margin-top: 5px;">
+                        Total Estimado: <strong id="booking-total">R$ 0,00</strong>
+                    </p>
+                </div>
+                <input type="hidden" id="booking-price-value">
+                <button class="btn-register" style="width: 100%;" onclick="confirmBooking()">Confirmar Reserva</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-detalhes" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalhes da Reserva</h3>
+                <button class="close-modal" onclick="closeModal('modal-detalhes')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?auto=format&fit=crop&w=600&q=80" 
+                     alt="Colheita de Uvas" 
+                     style="width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+                <div class="modal-row"><span>Experiência:</span> <strong>Colha e Pague de Uvas</strong></div>
+                <div class="modal-row"><span>Data:</span> <span>12 Dez, 2025</span></div>
+                <div class="modal-row"><span>Horário:</span> <span>09:00 - 12:00</span></div>
+                <div class="modal-row"><span>Participantes:</span> <span>2 Adultos</span></div>
+                <div class="modal-row"><span>Local:</span> <span>Vinícola Bella Vista, Chapecó</span></div>
+                <div class="modal-row" style="border: none; margin-top: 1rem;">
+                    <span style="font-size: 1.1rem;">Total Pago:</span> 
+                    <strong style="color: var(--primary-color); font-size: 1.2rem;">R$ 170,00</strong>
+                </div>
+                <p style="font-size: 0.85rem; color: #666; margin-top: 1rem;">
+                    <i class="fa-solid fa-circle-info"></i> Chegue com 15 minutos de antecedência.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-cancelar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 style="color: #ef4444;">Cancelar Reserva?</h3>
+                <button class="close-modal" onclick="closeModal('modal-cancelar')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja cancelar a experiência <strong>Colha e Pague de Uvas</strong>?</p>
+                <p style="font-size: 0.9rem; color: #666; margin-top: 10px;">
+                    O reembolso será processado de acordo com nossa política.
+                </p>
+                <div style="margin-top: 2rem; display: flex; gap: 10px;">
+                    <button class="btn-white" style="border: 1px solid #ddd; flex: 1;" onclick="closeModal('modal-cancelar')">Manter Reserva</button>
+                    <button class="btn-register" style="background-color: #ef4444; flex: 1;" onclick="confirmCancel()">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-avaliar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Avaliar Experiência</h3>
+                <button class="close-modal" onclick="closeModal('modal-avaliar')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 10px;">Como foi?</p>
+                <div class="star-rating" style="justify-content: center;">
+                    <i class="fa-solid fa-star" onclick="rate(1)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(2)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(3)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(4)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(5)"></i>
+                </div>
+                <textarea placeholder="Escreva um comentário..." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 1rem;" rows="4"></textarea>
+                <button class="btn-register" style="width: 100%; margin-top: 1rem;" onclick="submitReview()">Enviar Avaliação</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-recibo" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Recibo #99283</h3>
+                <button class="close-modal" onclick="closeModal('modal-recibo')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div style="background: #f9fafb; padding: 15px; border-radius: 8px;">
+                    <div class="modal-row"><span>Serviço</span> <span>Experiência Rural</span></div>
+                    <div class="modal-row"><span>Taxa de Serviço</span> <span>R$ 15,00</span></div>
+                    <div class="modal-row" style="border: none; font-weight: 700; margin-top: 10px; color: #333;">
+                        <span>Total Pago</span> <span>Confirmado</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn-white" style="width: 100%; border: 1px solid var(--primary-color);">
+                        <i class="fa-solid fa-download"></i> Baixar PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

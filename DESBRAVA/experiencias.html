@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Minhas Experiências</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Estilos específicos para status de experiência */
+        .status-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        
+        .st-active { background-color: #DEF7EC; color: #03543F; } /* Verde */
+        .st-paused { background-color: #FFF4DE; color: #B45309; } /* Amarelo */
+        .st-draft { background-color: #F3F4F6; color: #4B5563; }  /* Cinza */
+
+        /* Abas */
+        .filter-tabs { display: flex; gap: 10px; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 5px; }
+        .tab-btn { padding: 0.6rem 1.2rem; border: 1px solid #e5e7eb; background: var(--white); border-radius: 30px; cursor: pointer; font-weight: 600; color: var(--text-light); transition: 0.3s; white-space: nowrap; }
+        .tab-btn.active { background-color: var(--primary-color); color: var(--white); border-color: var(--primary-color); }
+        .tab-btn:hover:not(.active) { background-color: #f3f4f6; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava<span style="font-size: 0.8rem; color: #666; font-weight: 400;">| Anfitrião</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="painel.html">Painel</a></li>
+                <li><a href="reservas.html">Reservas</a></li>
+                <li><a href="experiencias.html" class="active">Experiências</a></li>
+                <li><a href="financeiro.html">Financeiro</a></li>
+            </ul>
+            
+            <div class="user-menu" onclick="toggleUserMenu()">
+                <span class="user-name">Anfitrião</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: #666;"></i>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <a href="viajante.html"><i class="fa-solid fa-suitcase"></i> Modo Viajante</a>
+                    <hr>
+                    <a href="index.html" onclick="realizarLogout()" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 3rem; padding-bottom: 4rem;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1 style="font-size: 2rem; color: #333; margin-bottom: 0.5rem;">Minhas Experiências</h1>
+                <p style="color: #666;">Gerencie, edite ou crie novas atrações para seus visitantes.</p>
+            </div>
+            <button class="btn-register" onclick="openModal('modal-nova-experiencia')">
+                <i class="fa-solid fa-plus"></i> Criar Nova
+            </button>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterStatus('todos', this)">Todas</button>
+            <button class="tab-btn" onclick="filterStatus('ativa', this)">Ativas (2)</button>
+            <button class="tab-btn" onclick="filterStatus('pausada', this)">Pausadas (1)</button>
+            <button class="tab-btn" onclick="filterStatus('rascunho', this)">Rascunhos (1)</button>
+        </div>
+
+        <div class="cards-grid" id="experiences-list">
+
+            <div class="card" data-status="ativa">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80" alt="Fazenda">
+                    <span class="status-badge st-active">Ativa</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Dia de Fazenda Completo</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.9</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Agropecuária</p>
+                    <div class="card-footer" style="flex-direction: column; align-items: stretch; gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-color);">
+                            <span>R$ 120,00</span>
+                            <span style="color: #666; font-weight: 400; font-size: 0.8rem;">47 avaliações</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-outline-small" style="flex: 1;">Editar</button>
+                            <button class="btn-outline-small" style="flex: 1;" onclick="togglePause(this)">Pausar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-status="ativa">
+                <div class="card-image">
+                    <img src="img/cavalo.jpg" alt="Cavalgada">
+                    <span class="status-badge st-active">Ativa</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Cavalgada ao Pôr do Sol</h3>
+                        <div class="rating"><i class="fa-solid fa-star"></i> 4.7</div>
+                    </div>
+                    <p class="location"><i class="fa-solid fa-location-dot"></i> Aventura</p>
+                    <div class="card-footer" style="flex-direction: column; align-items: stretch; gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-color);">
+                            <span>R$ 150,00</span>
+                            <span style="color: #666; font-weight: 400; font-size: 0.8rem;">56 avaliações</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-outline-small" style="flex: 1;">Editar</button>
+                            <button class="btn-outline-small" style="flex: 1;" onclick="togglePause(this)">Pausar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-status="pausada">
+                <div class="card-image">
+                    <img src="img/maca.jpg" alt="Maçã" style="filter: grayscale(100%);">
+                    <span class="status-badge st-paused">Pausada</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3 style="color: #666;">Colheita de Maçã Sazonal</h3>
+                        <div class="rating"><i class="fa-solid fa-star" style="color: #ccc;"></i> 4.6</div>
+                    </div>
+                    <p class="location">Agropecuária</p>
+                    <div class="card-footer" style="flex-direction: column; align-items: stretch; gap: 10px;">
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; color: #666;">
+                            <span>R$ 60,00</span>
+                            <span style="color: #999; font-weight: 400; font-size: 0.8rem;">Fora de temporada</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-outline-small" style="flex: 1;">Editar</button>
+                            <button class="btn-register" style="flex: 1;" onclick="togglePause(this)">Ativar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-status="rascunho">
+                <div class="card-image">
+                    <div style="width: 100%; height: 100%; background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #999;">
+                        <i class="fa-regular fa-image" style="font-size: 3rem;"></i>
+                    </div>
+                    <span class="status-badge st-draft">Rascunho</span>
+                </div>
+                <div class="card-content">
+                    <div class="card-header">
+                        <h3>Oficina de Queijos (Em breve)</h3>
+                    </div>
+                    <p class="location">Gastronomia</p>
+                    <div class="card-footer" style="flex-direction: column; align-items: stretch; gap: 10px;">
+                        <p style="font-size: 0.8rem; color: #666;">Criado em: 22/11/2025</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn-register" style="flex: 1;">Continuar</button>
+                            <button class="btn-outline-small" style="color: #ef4444; border-color: #ef4444;" onclick="deleteCard(this)"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal-nova-experiencia" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Criar Nova Experiência</h3>
+                <button class="close-modal" onclick="closeModal('modal-nova-experiencia')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Título da Experiência</label>
+                    <input type="text" placeholder="Ex: Café da Manhã no Paiol">
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" placeholder="0,00">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                            <option>Gastronomia</option>
+                            <option>Aventura</option>
+                            <option>Agropecuária</option>
+                            <option>Ecoturismo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea rows="3" placeholder="O que os visitantes vão fazer?"></textarea>
+                </div>
+                 <div class="form-group">
+                    <label>Fotos</label>
+                    <div style="border: 2px dashed #ddd; padding: 20px; text-align: center; border-radius: 8px; color: #999; cursor: pointer;">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Clique para enviar fotos
+                    </div>
+                </div>
+                <button class="btn-register" style="width: 100%;" onclick="alert('Experiência criada com sucesso!'); closeModal('modal-nova-experiencia')">Salvar e Publicar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Filtro de Status das Experiências
+        function filterStatus(status, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const cards = document.querySelectorAll('#experiences-list .card');
+            cards.forEach(card => {
+                if (status === 'todos' || card.getAttribute('data-status') === status) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Simula pausar/ativar
+        function togglePause(btn) {
+            const card = btn.closest('.card');
+            const badge = card.querySelector('.status-badge');
+            const img = card.querySelector('.card-image img');
+            
+            if (btn.innerText === 'Pausar') {
+                if(confirm("Pausar esta experiência? Ela não aparecerá mais nas buscas.")) {
+                    btn.innerText = 'Ativar';
+                    btn.className = 'btn-register'; // Vira botão verde de destaque
+                    badge.innerText = 'Pausada';
+                    badge.className = 'status-badge st-paused';
+                    card.setAttribute('data-status', 'pausada');
+                    if(img) img.style.filter = 'grayscale(100%)';
+                }
+            } else {
+                btn.innerText = 'Pausar';
+                btn.className = 'btn-outline-small'; // Volta ao normal
+                badge.innerText = 'Ativa';
+                badge.className = 'status-badge st-active';
+                card.setAttribute('data-status', 'ativa');
+                if(img) img.style.filter = 'none';
+            }
+        }
+
+        // Simula exclusão de rascunho
+        function deleteCard(btn) {
+            if(confirm("Excluir este rascunho?")) {
+                btn.closest('.card').remove();
+            }
+        }
+
+        // UI Helpers
+        function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-menu')) {
+                var d = document.getElementsByClassName("user-dropdown");
+                for (var i=0; i<d.length; i++) if (d[i].classList.contains('show')) d[i].classList.remove('show');
+            }
+            if (event.target.classList.contains('modal-overlay')) event.target.style.display = "none";
+        }
+    </script>
+</body>
+</html>

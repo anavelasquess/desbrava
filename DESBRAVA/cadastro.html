@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Cadastrar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        </div>
+    </nav>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <h2>Crie sua conta</h2>
+                <p>Junte-se à comunidade Desbrava</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="showTravelerForm()">
+                    <i class="fa-solid fa-suitcase-rolling"></i> Sou Viajante
+                </button>
+                <button class="tab-btn" onclick="redirectToHost()">
+                    <i class="fa-solid fa-tractor"></i> Sou Anfitrião
+                </button>
+            </div>
+
+            <form class="login-form" id="signupForm" onsubmit="realizarCadastro(event)">
+                <div class="form-group">
+                    <label for="nomeCadastro">Nome Completo</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-regular fa-user input-icon"></i>
+                        <input type="text" id="nomeCadastro" placeholder="Seu nome" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Crie uma senha forte" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Senha</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="confirmPassword" placeholder="Repita a senha" required>
+                    </div>
+                </div>
+
+                <div class="form-footer" style="justify-content: flex-start;">
+                    <div class="remember-me">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">Li e concordo com os <a href="#" style="color: var(--primary-color);">Termos de Uso</a></label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Criar Conta</button>
+            </form>
+
+            <div id="hostRedirectArea" style="display: none; text-align: center; padding: 20px 0;">
+                <i class="fa-solid fa-house-chimney-user" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                <h3 style="color: #333; margin-bottom: 10px;">Vamos cadastrar sua propriedade?</h3>
+                <p style="color: #666; margin-bottom: 20px; font-size: 0.95rem;">Para anfitriões, temos um processo especial.</p>
+                <a href="sejanfitriao.html" class="btn-submit" style="display: inline-block; text-decoration: none;">Ir para Cadastro de Anfitrião</a>
+            </div>
+
+            <div class="login-signup-link">
+                <p>Já tem uma conta? <a href="login.html">Fazer Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function showTravelerForm() {
+            document.getElementById('signupForm').style.display = 'block';
+            document.getElementById('hostRedirectArea').style.display = 'none';
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.querySelectorAll('.tab-btn')[1].classList.remove('active');
+        }
+        function redirectToHost() {
+            document.getElementById('signupForm').style.display = 'none';
+            document.getElementById('hostRedirectArea').style.display = 'block';
+            document.querySelectorAll('.tab-btn')[0].classList.remove('active');
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        }
+    </script>
+</body>
+</html>

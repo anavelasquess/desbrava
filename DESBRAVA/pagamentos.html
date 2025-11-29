@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Pagamentos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-bottom: 4rem;
+        }
+        .profile-sidebar {
+            background: var(--white); border-radius: 16px; box-shadow: var(--shadow);
+            border: 1px solid #eee; padding: 2rem; text-align: center; height: fit-content;
+        }
+        .profile-menu { text-align: left; border-top: 1px solid #eee; padding-top: 1rem; margin-top: 1rem; }
+        .profile-menu-item {
+            display: flex; align-items: center; gap: 10px; padding: 12px; color: var(--text-light);
+            border-radius: 8px; transition: 0.3s; cursor: pointer; text-decoration: none;
+        }
+        .profile-menu-item:hover, .profile-menu-item.active {
+            background-color: #f3f4f6; color: var(--primary-color); font-weight: 600;
+        }
+        .profile-content {
+            background: var(--white); border-radius: 16px; box-shadow: var(--shadow);
+            border: 1px solid #eee; padding: 2.5rem;
+        }
+        .section-title { font-size: 1.4rem; color: #333; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #eee; }
+
+        @media (max-width: 768px) {
+            .profile-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <ul class="nav-links">
+                <li><a href="viajante.html">Destinos</a></li>
+                <li><a href="viajante.html?view=reservas">Minhas Reservas</a></li>
+                <li><a href="viajante.html?view=matches">Meus Matches</a></li>
+                <li><a href="historias.html">Histórias</a></li>
+                <li><a href="sejanfitriao.html">Seja Anfitrião</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            
+            <div class="user-menu" onclick="toggleUserMenu()">
+                <span class="user-name">Olá, Marileia</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 0.8rem; color: #666;"></i>
+
+                <div class="user-dropdown" id="userDropdown">
+                    <a href="perfil.html"><i class="fa-regular fa-user"></i> Meu Perfil</a>
+                    <a href="pagamentos.html"><i class="fa-regular fa-credit-card"></i> Pagamentos</a>
+                    <a href="#"><i class="fa-solid fa-gear"></i> Configurações</a>
+                    <hr>
+                    <a href="index.html" onclick="realizarLogout()" style="color: #ef4444;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+                </div>
+            </div>
+
+            <div class="mobile-menu-icon"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <div class="container profile-layout">
+        
+        <aside class="profile-sidebar">
+            <div style="margin-bottom: 1rem;">
+                <h3 style="color: var(--primary-color); margin-bottom: 5px;"> Marileia</h3>
+                <p style="font-size: 0.9rem; color: #999;">Viajante</p>
+            </div>
+
+            <div class="profile-menu">
+                <a href="perfil.html" class="profile-menu-item">
+                    <i class="fa-regular fa-user"></i> Meus Dados
+                </a>
+                <a href="#" class="profile-menu-item">
+                    <i class="fa-solid fa-shield-halved"></i> Segurança
+                </a>
+                <a href="pagamentos.html" class="profile-menu-item active">
+                    <i class="fa-regular fa-credit-card"></i> Pagamentos
+                </a>
+                <a href="#" class="profile-menu-item">
+                    <i class="fa-regular fa-bell"></i> Notificações
+                </a>
+            </div>
+        </aside>
+
+        <section class="profile-content">
+            <h2 class="section-title">Meus Cartões</h2>
+            
+            <div class="payment-methods-grid" id="cards-list">
+                <div class="credit-card-box">
+                    <div class="cc-brand">VISA</div>
+                    <div class="cc-chip"></div>
+                    <div class="cc-number">•••• •••• •••• 4242</div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                        <div>
+                            <div class="cc-holder"> Marileia</div>
+                            <div class="cc-expiry">12/28</div>
+                        </div>
+                    </div>
+                    <button class="btn-delete-card" onclick="removeCard(this)" title="Remover Cartão"><i class="fa-solid fa-trash"></i></button>
+                </div>
+
+                <div class="add-card-btn" onclick="openModal('modal-add-card')">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Adicionar Cartão</span>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 3rem;">Histórico de Pagamentos</h2>
+            
+            <div style="overflow-x: auto;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Descrição</th>
+                            <th>Método</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>12/12/2024</td>
+                            <td>Colha e Pague de Uvas</td>
+                            <td>Visa final 4242</td>
+                            <td>R$ 170,00</td>
+                            <td><span style="color: #03543F; background: #DEF7EC; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;">Pago</span></td>
+                        </tr>
+                        <tr>
+                            <td>15/10/2024</td>
+                            <td>Café Colonial da Nonna</td>
+                            <td>PIX</td>
+                            <td>R$ 190,00</td>
+                            <td><span style="color: #03543F; background: #DEF7EC; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem; font-weight: 700;">Pago</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+    </div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h4><i class="fa-solid fa-location-dot"></i> Desbrava</h4>
+                <p>Conectando você às melhores experiências rurais do Brasil.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Suporte</h4>
+                <p>Central de Ajuda</p>
+                <p>Termos de Uso</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modal-add-card" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Novo Cartão</h3>
+                <button class="close-modal" onclick="closeModal('modal-add-card')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Número do Cartão</label>
+                    <input type="text" placeholder="0000 0000 0000 0000">
+                </div>
+                <div class="form-group">
+                    <label>Nome no Cartão</label>
+                    <input type="text" placeholder="Como impresso no cartão">
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Validade</label>
+                        <input type="text" placeholder="MM/AA">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123">
+                    </div>
+                </div>
+                <button class="btn-register" style="width: 100%;" onclick="addNewCard()">Salvar Cartão</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Funções específicas desta página
+        function removeCard(btn) {
+            if(confirm("Tem certeza que deseja remover este cartão?")) {
+                btn.closest('.credit-card-box').remove();
+            }
+        }
+
+        function addNewCard() {
+            alert("Cartão adicionado com sucesso!");
+            closeModal('modal-add-card');
+        }
+
+        function toggleUserMenu() { document.getElementById('userDropdown').classList.toggle('show'); }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        
+        window.onclick = function(event) {
+            if (!event.target.closest('.user-menu')) {
+                var d = document.getElementsByClassName("user-dropdown");
+                for (var i=0; i<d.length; i++) if (d[i].classList.contains('show')) d[i].classList.remove('show');
+            }
+            if (event.target.classList.contains('modal-overlay')) event.target.style.display = "none";
+        }
+    </script>
+</body>
+</html>

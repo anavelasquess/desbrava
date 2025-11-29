@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbrava - Entrar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+        <i class="fas fa-compass mr-2"></i>Desbrava
+            </a>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        </div>
+    </nav>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            
+            <div class="login-header">
+                <h2>Bem-vindo de volta!</h2>
+                <p>Escolha como deseja entrar:</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('viajante')">
+                    <i class="fa-solid fa-suitcase-rolling"></i> Sou Viajante
+                </button>
+                <button class="tab-btn" onclick="switchTab('anfitriao')">
+                    <i class="fa-solid fa-tractor"></i> Sou Anfitrião
+                </button>
+            </div>
+
+            <form class="login-form" onsubmit="realizarLogin(event)">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-regular fa-envelope input-icon"></i>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="password" placeholder="Sua senha" required>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Lembrar de mim</label>
+                    </div>
+                    <a href="#" class="forgot-pass">Esqueceu a senha?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">Entrar como Viajante</button>
+            </form>
+
+            <div class="login-signup-link">
+                <p>Ainda não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <script>
+        function switchTab(type) {
+            const btns = document.querySelectorAll('.tab-btn');
+            const btnSubmit = document.querySelector('.btn-submit');
+
+            // SALVA A ESCOLHA NO NAVEGADOR 
+            localStorage.setItem('tipoLogin', type);
+
+            // Reseta classes
+            btns.forEach(btn => btn.classList.remove('active'));
+
+            // Atualiza a UI baseada na escolha
+            if (type === 'viajante') {
+                btns[0].classList.add('active');
+                btnSubmit.innerText = "Entrar como Viajante";
+                btnSubmit.style.backgroundColor = "var(--primary-color)";
+            } else {
+                btns[1].classList.add('active');
+                btnSubmit.innerText = "Acessar Painel do Anfitrião";
+            }
+        }
+
+        // Define o padrão como viajante ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            localStorage.setItem('tipoLogin', 'viajante');
+        });
+    </script>
+</body>
+</html>
